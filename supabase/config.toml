@@ -1,0 +1,93 @@
+# A string used to distinguish different Supabase projects on the same host
+project_id = "chatbotui"
+
+[api]
+# Port Supabase API listens on (used internally by Supabase)
+port = 54321
+# Schemas exposed via REST and GraphQL
+schemas = ["public", "storage", "graphql_public"]
+# Additional schemas added to the SQL search_path
+extra_search_path = ["public", "extensions"]
+# Max rows returned by any API query
+max_rows = 1000
+
+[db]
+# Port for Postgres
+port = 54322
+# Shadow database port used by `supabase db diff`
+shadow_port = 54320
+# Postgres major version; must match remote if syncing
+major_version = 15
+
+[db.pooler]
+enabled = false
+port = 54329
+pool_mode = "transaction"
+default_pool_size = 20
+max_client_conn = 100
+
+[studio]
+enabled = true
+port = 54323
+# External URL the Supabase Studio frontend should connect to
+api_url = "https://connaissance.teletech-int.info/"
+
+[inbucket]
+# Inbucket is a dev-only fake SMTP server to test email functionality
+enabled = false
+port = 54324
+# smtp_port = 54325
+# pop3_port = 54326
+
+[storage]
+# Max upload size (e.g., 50 MiB)
+file_size_limit = "50MiB"
+
+[auth]
+# External URL for your project – used for email links, redirects
+site_url = "https://connaissance.teletech-int.info/"
+# Whitelisted redirect URLs (must match app and OAuth flows)
+additional_redirect_urls = ["https://connaissance.teletech-int.info/"]
+# JWT lifespan in seconds (max: 604800 = 1 week)
+jwt_expiry = 604800
+# Enable token rotation for better security
+enable_refresh_token_rotation = true
+# Time (in seconds) a refresh token can still be reused after expiration
+refresh_token_reuse_interval = 10
+# Allow user registration
+enable_signup = true
+
+[auth.email]
+enable_signup = true
+enable_confirmations = false  # Enable if you want users to verify before login
+double_confirm_changes = true
+
+# Uncomment and customize if using your own HTML templates
+# [auth.email.template.invite]
+# subject = "You have been invited"
+# content_path = "./supabase/templates/invite.html"
+
+[auth.sms]
+enable_signup = true
+enable_confirmations = false
+
+# Twilio integration – disabled for now
+[auth.sms.twilio]
+enabled = false
+account_sid = ""
+message_service_sid = ""
+auth_token = "env(SUPABASE_AUTH_SMS_TWILIO_AUTH_TOKEN)"
+
+# OAuth providers – disabled by default, enable as needed
+[auth.external.apple]
+enabled = false
+client_id = ""
+secret = "env(SUPABASE_AUTH_EXTERNAL_APPLE_SECRET)"
+redirect_uri = ""
+url = ""
+
+[analytics]
+enabled = false
+port = 54327
+vector_port = 54328
+backend = "postgres"
